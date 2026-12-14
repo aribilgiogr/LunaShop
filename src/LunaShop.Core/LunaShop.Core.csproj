@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Utilities.771" Version="10.0.1-alpha" />
+    <PackageReference Include="Utilities.771" Version="10.0.16-alpha" />
   </ItemGroup>
 
 </Project>
