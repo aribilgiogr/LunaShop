@@ -1,7 +1,11 @@
+using LunaShop.Business;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddBusiness(builder.Configuration);
 
 var app = builder.Build();
 

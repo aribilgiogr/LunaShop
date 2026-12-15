@@ -2,7 +2,7 @@ using LunaShop.Core.Abstracts.Bases;
 
 namespace LunaShop.Core.Concretes.Entities;
 
-public class ProductImages : BaseEntity
+public class ProductImage : BaseEntity
 {
     public string ImageUrl { get; set; } = null!;
     public int DisplayOrder { get; set; }

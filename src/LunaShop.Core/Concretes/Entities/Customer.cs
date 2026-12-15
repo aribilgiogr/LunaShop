@@ -10,4 +10,5 @@ public class Customer : BaseEntity
     public string? Gender { get; set; }
 
     public virtual ICollection<Contact> Contacts { get; set; } = [];
+    public virtual ICollection<ProductReview> Reviews { get; set; } = [];
 }

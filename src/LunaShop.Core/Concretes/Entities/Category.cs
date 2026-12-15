@@ -13,4 +13,5 @@ public class Category : BaseEntity
 
     // Alt kategori listesi
     public virtual ICollection<Category> SubCategories { get; set; } = [];
+    public virtual ICollection<Product> Products { get; set; } = [];
 }
