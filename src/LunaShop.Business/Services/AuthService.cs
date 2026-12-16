@@ -22,9 +22,34 @@ public class AuthService : IAuthService
         this.unitOfWork = unitOfWork;
     }
 
-    public Task<ProfileDto?> GetProfileAsync(ClaimsPrincipal user)
+    public async Task<ProfileDto?> GetProfileAsync(ClaimsPrincipal user)
     {
-        throw new NotImplementedException();
+        if (signInManager.IsSignedIn(user))
+        {
+            var appUser = await userManager.GetUserAsync(user);
+            if (appUser != null)
+            {
+                var profile = new ProfileDto
+                {
+                    Id = appUser.Id,
+                    DisplayName = $"{appUser.FirstName} {appUser.LastName}",
+                    Role = appUser.Role.ToString()
+                };
+
+                if (appUser is { Role: UserType.Customer, CustomerProfile: not null })
+                {
+                    profile.MetaData = new()
+                    {
+                        ["DateOfBirth"] = appUser.CustomerProfile.DateOfBirth,
+                        ["Gender"] = appUser.CustomerProfile.Gender
+                    };
+                }
+
+                return profile;
+            }
+        }
+
+        return null;
     }
 
     public async Task<Reply> LoginAsync(LoginDto dto)
@@ -55,7 +80,7 @@ public class AuthService : IAuthService
         };
 
         var result = await userManager.CreateAsync(user, dto.Password);
-        
+
         if (result.Succeeded)
         {
             return Reply.Success();

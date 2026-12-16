@@ -1,0 +1,33 @@
+﻿@using LunaShop.Core.Abstracts.IServices
+@inject IAuthService Auth
+@{
+    var user = await Auth.GetProfileAsync(User);
+}
+<ul class="navbar-nav">
+    @if (user != null)
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-action="index" asp-controller="account">
+                Merhaba, @user.DisplayName
+            </a>
+        </li>
+        <li class="nav-item">
+            <form method="post" asp-action="logout" asp-controller="account">
+                <button class="nav-link" type="submit">Çıkış Yap</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-action="login" asp-controller="account">
+                Giriş Yap
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-action="register" asp-controller="account">
+                Kayıt Ol
+            </a>
+        </li>
+    }
+</ul>

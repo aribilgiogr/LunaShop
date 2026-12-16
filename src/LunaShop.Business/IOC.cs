@@ -1,3 +1,5 @@
+using LunaShop.Business.Services;
+using LunaShop.Core.Abstracts.IServices;
 using LunaShop.Core.Concretes.Entities;
 using LunaShop.Data.Contexts;
 using Microsoft.AspNetCore.Identity;
@@ -21,6 +23,9 @@ public static class IOC
 
         services.AddUnitOfWork<ShopContext>();
 
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IStoreService, StoreService>();
+        
         return services;
     }
 }
