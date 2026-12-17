@@ -1,0 +1,37 @@
+@using System.Globalization
+@using LunaShop.Core.Concretes.DTOs.Sales
+@model CartDto
+@{
+    ViewData["Title"] = "Alışveriş Sepetim";
+}
+<div class="row g-4">
+    <div class="col-md-8">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Görsel</th>
+                <th>Ürün</th>
+                <th>Fiyat</th>
+                <th>Miktar</th>
+                <th>Toplam</th>
+                <th>İşlemler</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>
+                        <img src="@(item.CoverImageUrl ?? "https://placehold.co/200x150?text=Ürün+Görseli+Yok")" alt="@item.ProductName" class="img-thumbnail img-fluid"/>
+                    </td>
+                    <td>@item.ProductName</td>
+                    <td>@item.Price.ToString("C", CultureInfo.InvariantCulture)</td>
+                    <td>@item.Quantity</td>
+                    <td>@((item.Price*item.Quantity).ToString("C", CultureInfo.InvariantCulture))</td>
+                    <td></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -11,4 +11,6 @@ public class Customer : BaseEntity
 
     public virtual ICollection<Contact> Contacts { get; set; } = [];
     public virtual ICollection<ProductReview> Reviews { get; set; } = [];
+    public virtual ICollection<Cart> Carts { get; set; } = [];
+    public virtual ICollection<Order> Orders { get; set; } = [];
 }

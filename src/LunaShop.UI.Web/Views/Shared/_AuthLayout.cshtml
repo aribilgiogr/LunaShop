@@ -1,4 +1,5 @@
 ﻿@using LunaShop.Core.Abstracts.IServices
+@using LunaShop.Core.Concretes.DTOs.Sales
 @inject IAuthService Auth
 @{
     var user = await Auth.GetProfileAsync(User);
@@ -6,11 +7,24 @@
 <ul class="navbar-nav">
     @if (user != null)
     {
+        
         <li class="nav-item">
             <a class="nav-link" asp-action="index" asp-controller="account">
                 Merhaba, @user.DisplayName
             </a>
         </li>
+        
+        @if (user.Role == "Customer")
+        {
+            var cart = user.MetaData.GetValueOrDefault("Cart") as CartDto;
+            int count = cart != null ? cart.ItemCount : 0;
+            <li class="nav-item">
+                <a asp-action="cart" asp-controller="home">
+                    Sepetim (@count)
+                </a>
+            </li>
+        }
+
         <li class="nav-item">
             <form method="post" asp-action="logout" asp-controller="account">
                 <button class="nav-link" type="submit">Çıkış Yap</button>

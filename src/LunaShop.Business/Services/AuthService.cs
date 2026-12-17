@@ -14,12 +14,15 @@ public class AuthService : IAuthService
     private readonly UserManager<AppUser> userManager;
     private readonly SignInManager<AppUser> signInManager;
     private readonly IUnitOfWork unitOfWork;
+    private readonly ISalesService salesService;
 
-    public AuthService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IUnitOfWork unitOfWork)
+    public AuthService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IUnitOfWork unitOfWork,
+        ISalesService salesService)
     {
         this.userManager = userManager;
         this.signInManager = signInManager;
         this.unitOfWork = unitOfWork;
+        this.salesService = salesService;
     }
 
     public async Task<ProfileDto?> GetProfileAsync(ClaimsPrincipal user)
@@ -36,13 +39,12 @@ public class AuthService : IAuthService
                     Role = appUser.Role.ToString()
                 };
 
-                if (appUser is { Role: UserType.Customer, CustomerProfile: not null })
+                if (appUser.Role == UserType.Customer && appUser.CustomerProfile != null)
                 {
-                    profile.MetaData = new()
-                    {
-                        ["DateOfBirth"] = appUser.CustomerProfile.DateOfBirth,
-                        ["Gender"] = appUser.CustomerProfile.Gender
-                    };
+                    var cart = await salesService.GetCartAsync(user);
+                    profile.MetaData.Add("DateOfBirth", appUser.CustomerProfile.DateOfBirth);
+                    profile.MetaData.Add("Gender", appUser.CustomerProfile.Gender);
+                    profile.MetaData.Add("Cart", cart);
                 }
 
                 return profile;

@@ -21,7 +21,9 @@
                     <div class="card-footer bg-white">
                         <div class="d-flex justify-content-between">
                             <button class="btn btn-outline-info btn-sm">Detay</button>
-                            <button class="btn btn-outline-success btn-sm">Sepete Ekle</button>
+                            <form method="post" asp-action="AddToCart" asp-controller="home" asp-route-productId="@item.Id" asp-route-qty="1">
+                                <button type="submit" class="btn btn-outline-success btn-sm">Sepete Ekle</button>
+                            </form>
                         </div>
                     </div>
                 </div>
